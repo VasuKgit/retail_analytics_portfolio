@@ -1,0 +1,28 @@
+# dbt_project.yml
+name: 'retail_analytics_portfolio'
+version: '1.0.0'
+profile: 'retail_analytics_portfolio'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retail_analytics_portfolio:
+
+    # Default settings (can override per model in SQL file)
+    staging:
+      +schema: STAGING
+      +materialized: view
+
+    marts:
+      +schema: MARTS
+      +materialized: table
+
